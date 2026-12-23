@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Howrah to Mussoorie — Trip Countdown</title>
+  <meta name="description" content="Reverse countdown to our Mussoorie trip departing from Howrah on 11 January 2027 at 8:25 PM IST." />
+  <meta property="og:title" content="Howrah → Mussoorie | Trip Countdown" />
+  <meta property="og:description" content="Departing Howrah on 11 Jan 2027 at 8:25 PM IST for the Queen of the Hills." />
+  <meta name="theme-color" content="#0b171c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Layered Himalayan Silhouettes -->
+  <div class="mountains" aria-hidden="true">
+    <svg class="mountain-layer layer-back" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <path d="M0,224L90,192C180,160,360,96,540,112C720,128,900,224,1080,229.3C1260,235,1350,149,1395,106.7L1440,64L1440,320L0,320Z"></path>
+    </svg>
+    <svg class="mountain-layer layer-mid" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <path d="M0,256L80,229.3C160,203,320,149,480,165.3C640,181,800,267,960,261.3C1120,256,1280,160,1360,112L1440,64L1440,320L0,320Z"></path>
+    </svg>
+    <svg class="mountain-layer layer-front" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <path d="M0,288L120,250.7C240,213,480,139,720,154.7C960,171,1200,277,1320,304L1440,320L0,320Z"></path>
+    </svg>
+  </div>
+
+  <main class="container">
+    <header class="hero-header">
+      <div class="route-pill">
+        <span class="dot"></span>
+        <span>HOWRAH (HWH)</span>
+        <span class="arrow" aria-hidden="true">→</span>
+        <span>MUSSOORIE</span>
+      </div>
+
+      <h1 class="title">Queen of the Hills</h1>
+      <p class="subtitle">
+        Departure on <strong>11 January 2027</strong> at <strong>8:25 PM IST</strong>
+      </p>
+    </header>
+
+    <section class="countdown-card" aria-label="Trip countdown">
+      <div class="countdown-grid" id="countdown-grid">
+        <div class="time-unit">
+          <span class="time-value" id="days">00</span>
+          <span class="time-label">Days</span>
+        </div>
+        <div class="separator" aria-hidden="true">:</div>
+        <div class="time-unit">
+          <span class="time-value" id="hours">00</span>
+          <span class="time-label">Hours</span>
+        </div>
+        <div class="separator" aria-hidden="true">:</div>
+        <div class="time-unit">
+          <span class="time-value" id="minutes">00</span>
+          <span class="time-label">Minutes</span>
+        </div>
+        <div class="separator" aria-hidden="true">:</div>
+        <div class="time-unit">
+          <span class="time-value" id="seconds">00</span>
+          <span class="time-label">Seconds</span>
+        </div>
+      </div>
+
+      <div class="status-banner" id="status-banner">
+        <span id="status-text">Counting down to boarding at Howrah Junction…</span>
+      </div>
+
+      <div class="progress-wrapper">
+        <div class="progress-meta">
+          <span>Trip Prep Progress</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="calendar-btn">
+          Add to Calendar (.ics)
+        </button>
+        <button type="button" class="btn btn-secondary" id="share-btn">
+          Copy Invite Link
+        </button>
+        <button type="button" class="btn btn-ghost" id="snow-toggle" aria-pressed="true">
+          Snowfall: On
+        </button>
+      </div>
+    </section>
+
+    <section class="details-grid">
+      <article class="info-card">
+        <h2>Winter Snapshot</h2>
+        <ul class="facts-list">
+          <li><span>Elevation</span><strong>2,005 m (6,578 ft)</strong></li>
+          <li><span>January Temp</span><strong>1°C – 10°C</strong></li>
+          <li><span>Origin</span><strong>Howrah Junction, 8:25 PM</strong></li>
+          <li><span>Vibe</span><strong>Misty pines &amp; Mall Road</strong></li>
+        </ul>
+      </article>
+
+      <article class="info-card">
+        <div class="checklist-header">
+          <h2>Packing Checklist</h2>
+          <span class="checklist-count" id="checklist-count">0/5</span>
+        </div>
+        <ul class="checklist" id="checklist">
+          <li>
+            <label>
+              <input type="checkbox" data-item="tickets" />
+              <span>Train tickets &amp; original ID</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-item="thermals" />
+              <span>Thermals, heavy jacket &amp; gloves</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-item="shoes" />
+              <span>Grip shoes for misty slopes</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-item="powerbank" />
+              <span>Power bank &amp; camera gear</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-item="transfer" />
+              <span>Dehradun → Mussoorie cab/bus plan</span>
+            </label>
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <p>Target locked to Asia/Kolkata (IST, UTC+05:30)</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
